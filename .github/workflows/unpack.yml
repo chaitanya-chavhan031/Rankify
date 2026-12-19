@@ -1,0 +1,22 @@
+name: Unpack setup zip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack rankify-pipeline.zip into the repo
+        run: |
+          test -f rankify-pipeline.zip || { echo "Upload rankify-pipeline.zip to the repo first"; exit 1; }
+          unzip -o rankify-pipeline.zip -x ".github/*"
+          rm rankify-pipeline.zip
+      - name: Commit
+        run: |
+          git config user.name "rankify-bot"
+          git config user.email "rankify-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Install Rankify pipeline"
+          git push
+          
